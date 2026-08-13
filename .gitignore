@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.local
+
+# Local DeepSeek Harness state and credentials
+.dsh/
+settings.yaml
+.credentials.yaml
+
