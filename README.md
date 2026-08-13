@@ -1,22 +1,48 @@
-# DSH Metaplugin
+# DSH Metaplugin / 元Plugin
 
-A native DeepSeek Harness metaplugin for generating, adding, and managing plugins inside Harness.
+在 DeepSeek Harness 里生成、添加和管理原生插件的元插件。
 
-DSH Metaplugin aims to complete the missing plugin experience in DeepSeek Harness:
+普通插件扩展 Harness 的能力；Metaplugin 扩展 Harness 创造插件的能力。
 
-- generate a plugin from a plain-language requirement;
-- distill the current conversation into a persistent plugin;
-- add compatible local plugins;
-- manage generated and locally added plugins from the native plugin list;
-- keep new plugins marked as untested until the user confirms they work.
+## 功能
 
-> Regular plugins extend the harness. Metaplugin extends how the harness creates and manages plugins.
+- 会话标题栏的“实体”按钮：读取完整当前对话，提炼可复用能力。
+- 官方插件列表顶部的“＋ 添加插件”：从新需求生成，或添加本地原生 bundle。
+- 生成前完成结构检查、敏感信息扫描和隔离 Harness 真实加载测试。
+- 新插件默认标记“未测试”；用户可确认可用、停用、启用或删除。
+- 生成物是标准 DSH bundle 包，包含 `package.json#dsh.bundle.patch` 和
+  `cordis.patch.yml`，通过官方 `dsh plugin --profile ... add/remove` 安装卸载。
+- 插件只出现在 Harness 官方插件列表中；没有第二套插件仓库、清单或 Loader。
 
-## Status
+## 安装
 
-Early design and development.
+要求 DeepSeek Harness `0.1.0-rc.6`、Node.js 和 pnpm。
+
+```powershell
+npm install
+npm run build
+dsh plugin --profile web add "D:\path\to\DSH Metaplugin"
+node patches/local-compat/apply.mjs "D:\path\to\DeepSeek Harness"
+```
+
+随后重启 `dsh web`。兼容补丁仅为 rc.6 的官方列表增加两个 UI 扩展槽；详情与恢复
+方式见 [patches/local-compat/README.md](patches/local-compat/README.md)。
+
+## 验证
+
+```powershell
+npm test
+node scripts/isolated-load.mjs "D:\path\to\DeepSeek Harness\node_modules\@deepseek-ai\dsh\lib\bin.js"
+node scripts/native-lifecycle.mjs "D:\path\to\DeepSeek Harness\node_modules\@deepseek-ai\dsh\lib\bin.js"
+```
+
+## 当前边界
+
+- 本地添加只接受“包名即 Loader 条目名”的标准单入口 DSH bundle；松散的
+  `plugin.js` 不会被伪装成原生插件。
+- 命令执行、长期后台监听、浏览器自动化不属于当前生成器的能力范围。
+- rc.6 官方列表尚无扩展槽，因此需要小型兼容补丁；未来上游支持后可移除。
 
 ## License
 
 [MIT](LICENSE)
-

@@ -17,3 +17,10 @@ Thumbs.db
 settings.yaml
 .credentials.yaml
 
+# Private local design/handoff documents (never commit)
+讨论对话.md
+REVIEW_HANDOFF.md
+
+
+# Local compat-patch artifacts (machine-specific backups)
+patches/local-compat/backup/

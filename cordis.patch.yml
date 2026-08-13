@@ -1,0 +1,6 @@
+# DSH Metaplugin bundle patch: mounts the Metaplugin host row over the profile
+# root. The row's package also declares `dsh.client`, so the browser roster
+# picks up lib/client.js from the same entry.
+- insert:
+    - id: dsh-metaplugin
+      name: 'dsh-metaplugin'
