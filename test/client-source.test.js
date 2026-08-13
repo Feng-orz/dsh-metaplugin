@@ -14,4 +14,5 @@ test('conversation distillation shows analysis before generation', () => {
   assert.match(source, /kind: 'analysis'/)
   assert.match(source, /generateDistilled/)
   assert.match(source, /继续生成/)
+  assert.match(source, /unsuitableTitle: '当前版本暂不支持'/)
 })

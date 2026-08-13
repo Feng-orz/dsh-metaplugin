@@ -13,6 +13,10 @@ test('conversation detection asks for a proposal rather than plugin code', () =>
   const prompt = buildDistillAnalysisUser('用户：整理照片\n助手：完成')
   assert.match(prompt, /先判断/)
   assert.match(prompt, /不要生成插件代码/)
+  assert.match(prompt, /当前版本/)
+  assert.match(prompt, /二进制/)
+  assert.match(prompt, /命令/)
+  assert.match(prompt, /浏览器自动化/)
   assert.doesNotMatch(prompt, /compute/)
 })
 
