@@ -23,6 +23,7 @@ const TYPERT_REMOTE = {
   descriptors: [
     descriptor('status', []),
     descriptor('distill', [['sessionId', z.string()]]),
+    descriptor('generateDistilled', [['draftId', z.string()], ['name', z.string()]]),
     descriptor('generate', [['requirement', z.string()]]),
     descriptor('discard', [['draftId', z.string()]]),
     descriptor('confirm', [['draftId', z.string()], ['name', z.string()]]),

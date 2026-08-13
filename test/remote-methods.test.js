@@ -8,6 +8,7 @@ test('all client-facing methods are visible to the official Typert gateway', () 
   class Probe {
     status() {}
     distill() {}
+    generateDistilled() {}
     generate() {}
     discard() {}
     confirm() {}
@@ -20,7 +21,7 @@ test('all client-facing methods are visible to the official Typert gateway', () 
   const probe = new Probe()
   registerRemoteMethods(probe)
   assert.deepEqual(remoteMethods(probe).map((item) => item.method), [
-    'status', 'distill', 'generate', 'discard', 'confirm', 'addLocal',
+    'status', 'distill', 'generateDistilled', 'generate', 'discard', 'confirm', 'addLocal',
     'confirmLocal', 'setEnabled', 'uninstall', 'confirmAvailable',
   ])
 })

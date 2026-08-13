@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -11,6 +11,7 @@ if (!process.argv[2]) throw new Error('usage: node scripts/native-lifecycle.mjs 
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dshHome = await mkdtemp(join(tmpdir(), 'dsh-metaplugin-native-e2e-'))
+const repoLink = join(dshHome, 'metaplugin-source')
 const env = { ...process.env, DSH_HOME: dshHome }
 
 function run(args) {
@@ -29,7 +30,10 @@ function run(args) {
 }
 
 try {
-  run(['plugin', '--profile', 'web', 'add', repoRoot])
+  // The rc.6 CLI forwards local specs through pnpm without preserving spaces.
+  // A junction keeps this lifecycle probe faithful without depending on cwd.
+  await symlink(repoRoot, repoLink, 'junction')
+  run(['plugin', '--profile', 'web', 'add', repoLink])
   let profile = JSON.parse(await readFile(join(dshHome, 'profiles', 'web', 'package.json'), 'utf8'))
   if (!profile.dsh.profile.bundles.includes('dsh-metaplugin')) throw new Error('Metaplugin was not reconciled as a native bundle')
 

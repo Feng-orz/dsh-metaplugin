@@ -34,13 +34,14 @@ test('long tool results are truncated with a marker', () => {
   assert.ok(line.includes('截断'))
 })
 
-test('the transcript is bounded and keeps the tail', () => {
+test('the transcript is compact enough for detection and keeps both goal and outcome', () => {
   const events = []
   for (let index = 0; index < 600; index += 1) {
     events.push({ type: 'user/message', data: { message: { content: [{ type: 'text', text: `line-${index}-` + 'x'.repeat(400) }] } } })
   }
   const transcript = renderTranscript(events)
-  assert.ok(transcript.length <= 200000 + 200)
+  assert.ok(transcript.length <= 32000 + 200)
+  assert.ok(transcript.includes('line-0-'))
   assert.ok(transcript.includes('line-599'))
-  assert.ok(!transcript.includes('line-0-'))
+  assert.ok(transcript.includes('已省略中间过程'))
 })
